@@ -1,0 +1,21 @@
+name: AutoToday Daily Crawl
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # every day at 5am UTC
+  workflow_dispatch:
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Supabase crawler
+        run: |
+          curl -X POST "https://phydpiqyhpwsrioergaw.supabase.co/functions/v1/super-function" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -d '{
+              "dealerId": "1010708",
+              "buildId": "PKlnBgl6TLUVcUdllGDLX",
+              "maxPages": 200
+            }'
